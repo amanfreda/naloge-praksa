@@ -1,0 +1,4 @@
+naloga-*/* 
+!naloga-*/resources
+!*.pdf
+!*.tex

@@ -1,0 +1,56 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[slovene,english]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{minted}
+\usepackage{enumitem}
+\geometry{margin=2.5cm}
+
+\title{Križci krožci}
+\date{\today}
+
+\begin{document}
+\renewcommand{\labelenumii}{\theenumii}
+\renewcommand{\theenumii}{\theenumi.\arabic{enumii}.}
+\renewcommand{\theenumiii}{\theenumii\arabic{enumiii}}
+
+\maketitle
+
+\section*{Opis}
+Za prvo nalogo kreiraj novo Angular komponento, ki implementira igro križcev in krožcev.
+
+\section*{Navodila}
+Igro križcev in krožcev igrata dva igralca, ki izmenično vnašata križce (1. igralec) in krožce (2. igralec) v igralno polje sestavljeno iz mreže velikosti 3x3.
+Zmagovalec je tisti, ki prvi vnese svoje znake v neprekinjeno vrsto navpično (3 kombinacije), vodoravno (3 kombinacije) ali diagonalno (2 kombinaciji).
+V primeru, da nobenemu ne uspe vnesti treh zaporednih znakov, je izid izenačen.
+
+
+\section*{Naloge}
+\begin{enumerate}
+    \item \textbf{Angular komponenta}
+
+    S pomočjo Angular CLI kreiraj novo angular komponento krizci-krozci, in jo prikaži na prvi strani aplikacije.
+    
+    \item \textbf{Igralna površina}
+
+    V HTML-ju komponente kreiraj igralno povšino. Pomagaj si z HTML elementom table in Angular direkrivo *ngFor (za osnovo kreiraj 3x3 tabelo v Typescript datoteki, ki bo hranila potek igre). V css/sass datoteki lahko olepšaš izgled z dodajanjem stilov.
+    
+    \item \textbf{Game loop}
+
+    V Typescript datoteki dodaj programsko logiko poteka igre.
+    \begin{enumerate}
+        \item Igro naj vedno začne igrales z znakom X (definiraj spremenljivko, ki hrani trenutno aktivno potezo).
+        \item Ob kliku na polje v tabeli naj se v 3x3 tabelo zabeleži znak trenutno aktivnega igralca in se prikaže v HTML-ju. Kliknjena polj na se zaklenejo, do izteka igre. Pomagaj si z Angular click eventom 
+        \item Po vsakem kliku preveri če zadostujemo pogoju za zaključek igre (katerakoli izmed kombinacij 3h zaporednih znakov, ali neodločen rezultat). Prikaži obvestilo ob zaključku igre.
+        \item Dodaj gumb, ki igro ponastavi na začetno stanje (Angular click event + ponastavitev zčetnih spremenljivk)
+    \end{enumerate}
+
+\end{enumerate}
+
+\end{document}
+

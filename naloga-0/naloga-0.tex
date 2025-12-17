@@ -1,0 +1,129 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[slovene,english]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{minted}
+\usepackage{enumitem}
+\geometry{margin=2.5cm}
+
+\title{Priprava okolja}
+\date{\today}
+
+\begin{document}
+\renewcommand{\labelenumii}{\theenumii}
+\renewcommand{\theenumii}{\theenumi.\arabic{enumii}.}
+\renewcommand{\theenumiii}{\theenumii\arabic{enumiii}}
+\maketitle
+
+\section*{Opis}
+Pred začetkom reševanja nalog, je potrebna priprava okolja. Kreiral si boš Github račun (v kolikor ga še nimaš), naložil VisualStudio Code, Node, Git in Angular CLI
+
+\section*{Naloge}
+
+\begin{enumerate}
+    \item \textbf{Git}
+    \begin{enumerate}
+        \item Naloži \href{https://git-scm.com/install/windows}{Git}
+        \item Uporabni ukazi
+        \begin{enumerate}
+            \item Kloniraj repozitorij - v kolikor kopije repozitorija še ni na napravi
+                \begin{listing}[!ht]
+                    \begin{minted}{bash}
+                        git add ime-datoteke
+                        git clone urlRepozitorija
+                    \end{minted}
+                \end{listing}
+            \item Prenesi zadne spremembe - če so v repozitoriju spremembe, ki jih še ni na lokalni napravi
+                \begin{listing}[!ht]
+                    \begin{minted}{bash}
+                        git add ime-datoteke
+                        git pull
+                    \end{minted}
+                \end{listing}
+            \item Shrani zadnje spremembe - dodaj datoteko v staging, potrdi in poimenuj spremembe, potisni spremembe v repozitorij. Pred commit korakom lahko dodaš več datotek, ali pa vse, ki so spremenjene z ukazom git add .
+                \begin{listing}[!ht]
+                    \begin{minted}{bash}
+                    git add ime-datoteke
+                    git commit -m "Opis spremembe"
+                    git push
+                    \end{minted}
+                \end{listing}
+         \end{enumerate}
+    \end{enumerate}
+
+    \item \textbf{Github}
+    \begin{enumerate}[label=\arabic{enumi}.\arabic*.]
+        \item Prijavi/registriraj se v \href{https://github.com/}{Github}
+        \item Kreiraj prazen zasebni repozitorij
+        
+        \includegraphics[scale=0.75]{resources/github-1.png}
+
+        \includegraphics[scale=0.75]{resources/github-2.png}
+
+
+        \item Dodaj avtorizacijski SSH ključ 
+            \begin{enumerate}
+                \item Kreiraj \href{https://www.yuval.guide/git/github/ssh-windows/}{ssh ključ} 
+                \item Dodaj ključ v github
+
+                Skopiraj vsebino kreirane .pub jo skopiraj v \href{https://github.com/settings/ssh/new}{SSH and GPG keys} nastavitvah, kot je prikazano na spodnji sliki 
+
+                \includegraphics[scale=0.5]{resources/github-3.png}
+
+            \end{enumerate}
+    \end{enumerate}
+    
+    \item \textbf{VisualStudio Code}
+    \begin{enumerate}
+        \item Naloži \href{https://code.visualstudio.com/}{VisualStudio Code}
+        \item Opcijsko naloži plugine
+            \begin{enumerate}
+                \item \href{https://marketplace.visualstudio.com/items?itemName=Angular.ng-template}{Angular Language Service}
+            \end{enumerate}
+    \end{enumerate}
+    
+    \item \textbf{Node.js}
+    \begin{enumerate}
+        \item Naloži \href{https://code.visualstudio.com/}{NVS}
+        \item Naloži zadnjo verzijo Node.js
+            \begin{listing}[!ht]
+                \begin{minted}{bash}
+                nvs add latest
+                \end{minted}
+            \end{listing}
+        \item Dodaj naloženo verzijo v PATH
+            \begin{listing}[!ht]
+                \begin{minted}{bash}
+                nvs link latest
+                \end{minted}
+            \end{listing}
+        \item Preklopi na naloženo verzijo
+            \begin{listing}[!ht]
+                \begin{minted}{bash}
+                nvs use latest
+                \end{minted}
+            \end{listing}
+    \end{enumerate}
+
+    \item \textbf{Angular}
+    \begin{enumerate}
+        \item Naloži \href{https://v17.angular.io/cli}{Angular CLI}
+        \item Kreiraj nov projekt
+        \item Posodobi url repozitorija in potisni spremembe
+            \begin{listing}[!ht]
+                \begin{minted}{bash}
+                git remote add origin git@github.com:tvojusername/angular-app.git
+                git branch -M main
+                git push -u origin main
+                \end{minted}
+            \end{listing}
+    \end{enumerate}
+\end{enumerate}
+
+\end{document}
+
