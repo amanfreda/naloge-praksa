@@ -34,23 +34,23 @@ Pred začetkom reševanja nalog, je potrebna priprava okolja. Kreiral si boš Gi
             \item Kloniraj repozitorij - v kolikor kopije repozitorija še ni na napravi
                 \begin{listing}[!ht]
                     \begin{minted}{bash}
-                        git add ime-datoteke
-                        git clone urlRepozitorija
+             git add ime-datoteke
+             git clone urlRepozitorija
                     \end{minted}
                 \end{listing}
             \item Prenesi zadne spremembe - če so v repozitoriju spremembe, ki jih še ni na lokalni napravi
                 \begin{listing}[!ht]
                     \begin{minted}{bash}
-                        git add ime-datoteke
-                        git pull
+             git add ime-datoteke
+             git pull
                     \end{minted}
                 \end{listing}
             \item Shrani zadnje spremembe - dodaj datoteko v staging, potrdi in poimenuj spremembe, potisni spremembe v repozitorij. Pred commit korakom lahko dodaš več datotek, ali pa vse, ki so spremenjene z ukazom git add .
                 \begin{listing}[!ht]
                     \begin{minted}{bash}
-                    git add ime-datoteke
-                    git commit -m "Opis spremembe"
-                    git push
+             git add ime-datoteke
+             git commit -m "Opis spremembe"
+             git push
                     \end{minted}
                 \end{listing}
          \end{enumerate}
@@ -66,9 +66,49 @@ Pred začetkom reševanja nalog, je potrebna priprava okolja. Kreiral si boš Gi
         \includegraphics[scale=0.75]{resources/github-2.png}
 
 
-        \item Dodaj avtorizacijski SSH ključ 
+        \item Dodaj SSH avtorizacijo 
             \begin{enumerate}
-                \item Kreiraj \href{https://www.yuval.guide/git/github/ssh-windows/}{ssh ključ} 
+                \item Preveri, če imaš zagnan OpenSSH Authentication Agent, če ga ni ga poženi
+    \includegraphics[scale=0.75]{resources/github-4.png}
+                \item Dodaj config file v .shh folder z vsebino
+                        \begin{listing}[!ht]
+                            \begin{minted}{bash}
+             Host github.com
+                 Hostname ssh.github.com
+                 Port 443
+                            \end{minted}
+                        \end{listing}
+                \item Kreiraj SSH-RSA ključ 
+
+                        Spodnje ukaze poženi v PowerShell konzoli
+
+                        \begin{enumerate}
+                            \item Kreiraj RSA ključ
+                                \begin{listing}[!ht]
+                                    \begin{minted}{bash}
+                ssh-keygen -t rsa -b 4096
+                                    \end{minted}
+                                \end{listing}
+
+                                Prompta za filename in passphrase lahko pustiš prazna.
+                            \item Dodaj kreiran ključ v ssh agneta
+                                \begin{listing}[!ht]
+                                    \begin{minted}{bash}
+                ssh-add $env:USERPROFILE\.ssh\id_rsa
+                                    \end{minted}
+                                \end{listing}
+                            \item Preveri, če je bil ključ dodan
+                                \begin{listing}[!ht]
+                                    \begin{minted}{bash}
+                ssh-add -l
+                                    \end{minted}
+                                \end{listing}
+                        \end{enumerate}
+
+                .ssh direktorij bi moral po zgornjih korakih izgledati kot na spodnji sliki
+
+                \includegraphics[scale=0.5]{resources/github-5.png}
+
                 \item Dodaj ključ v github
 
                 Skopiraj vsebino kreirane .pub jo skopiraj v \href{https://github.com/settings/ssh/new}{SSH and GPG keys} nastavitvah, kot je prikazano na spodnji sliki 
@@ -93,19 +133,19 @@ Pred začetkom reševanja nalog, je potrebna priprava okolja. Kreiral si boš Gi
         \item Naloži zadnjo verzijo Node.js
             \begin{listing}[!ht]
                 \begin{minted}{bash}
-                nvs add latest
+         nvs add latest
                 \end{minted}
             \end{listing}
         \item Dodaj naloženo verzijo v PATH
             \begin{listing}[!ht]
                 \begin{minted}{bash}
-                nvs link latest
+         nvs link latest
                 \end{minted}
             \end{listing}
         \item Preklopi na naloženo verzijo
             \begin{listing}[!ht]
                 \begin{minted}{bash}
-                nvs use latest
+         nvs use latest
                 \end{minted}
             \end{listing}
     \end{enumerate}
@@ -114,12 +154,19 @@ Pred začetkom reševanja nalog, je potrebna priprava okolja. Kreiral si boš Gi
     \begin{enumerate}
         \item Naloži \href{https://v17.angular.io/cli}{Angular CLI}
         \item Kreiraj nov projekt
+        \item V Gitu nastavi ime in email
+            \begin{listing}[!ht]
+                \begin{minted}{bash}
+         git config --global user.name "Tvoje Ime"
+         git config --global user.email "tvojemail@tvojemail.com"
+                \end{minted}
+            \end{listing}
         \item Posodobi url repozitorija in potisni spremembe
             \begin{listing}[!ht]
                 \begin{minted}{bash}
-                git remote add origin git@github.com:tvojusername/angular-app.git
-                git branch -M main
-                git push -u origin main
+         git remote add origin git@github.com:tvojusername/angular-app.git
+         git branch -M main
+         git push -u origin main
                 \end{minted}
             \end{listing}
     \end{enumerate}
